@@ -7,6 +7,7 @@
     android:layout_height="match_parent"
     android:animateLayoutChanges="true"
     tools:context=".activities.MainActivity">
+
     <!-- AS CALC Custom Background -->
     <ImageView
         android:id="@+id/as_calc_background_image"
