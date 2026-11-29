@@ -1432,7 +1432,24 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Method to add padding to app window to accommodate system bars
-    fun fixView()    // Load Custom Background
+       // Method to add padding to app window to accommodate system bars
+    fun fixView() {
+        ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+
+            v.updatePadding(
+                left = systemBars.left,
+                top = systemBars.top,
+                right = systemBars.right,
+                bottom = systemBars.bottom
+            )
+
+            // Return the insets to allow other listeners to consume them
+            insets
+        }
+    }
+
+    // Load Custom Background
     private fun applyCustomBackground() {
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
 
@@ -1448,7 +1465,7 @@ class MainActivity : AppCompatActivity() {
 
         val backgroundImage = findViewById<ImageView>(
             R.id.as_calc_background_image
-        )
+        ) ?: return
 
         if (backgroundUri != null) {
             try {
@@ -1465,20 +1482,6 @@ class MainActivity : AppCompatActivity() {
         } else {
             backgroundImage.setImageDrawable(null)
             backgroundImage.visibility = View.GONE
-        }
-    } {
-        ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-
-            v.updatePadding(
-                left = systemBars.left,
-                top = systemBars.top,
-                right = systemBars.right,
-                bottom = systemBars.bottom
-            )
-
-            // Return the insets to allow other listeners to consume them
-            insets
         }
     }
 }
