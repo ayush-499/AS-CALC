@@ -38,15 +38,25 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <eightbitlab.com.blurview.BlurView
+    android:id="@+id/inputBlurView"
+    android:layout_width="0dp"
+    android:layout_height="0dp"
+    android:background="@drawable/calculator_display_glass"
+    android:clipToOutline="true"
+    app:blurOverlayColor="#33FFFFFF"
+    app:layout_constraintBottom_toTopOf="@+id/guideline1"
+    app:layout_constraintTop_toBottomOf="@+id/menuButton"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent">
+
     <HorizontalScrollView
         android:id="@+id/inputHorizontalScrollView"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:background="@drawable/calculator_display_glass"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
         android:overScrollMode="never"
-        android:scrollbars="none"
-        app:layout_constraintBottom_toTopOf="@+id/guideline1"
-        app:layout_constraintTop_toBottomOf="@+id/menuButton">
+        android:scrollbars="none">
 
         <EditText
             android:id="@+id/input"
@@ -55,7 +65,7 @@
             android:layout_height="match_parent"
             android:layout_gravity="right"
             android:autofillHints="false"
-            android:background="@drawable/calculator_display_glass"
+            android:background="@android:color/transparent"
             android:inputType="textNoSuggestions"
             android:maxLength="10000"
             android:paddingHorizontal="10dp"
@@ -67,6 +77,8 @@
             tools:ignore="RtlCompat" />
 
     </HorizontalScrollView>
+
+</eightbitlab.com.blurview.BlurView>
 
     <!-- <EditText
         android:id="@+id/resultDisplay"
