@@ -105,7 +105,7 @@
 
     <style name="ThemeOverlay.App.Switch.Light_Material" parent="">
         <item name="colorPrimary">@color/material_dynamic_primary80</item> <!-- Switch On Color -->
-        <item name="colorSurfaceVariant">@color/switch_surface_variant_color</item><!-- Switch Off Color -->-->
+        <item name="colorSurfaceVariant">@color/switch_surface_variant_color</item><!-- Switch Off Color -->
         <item name="colorOnPrimary">@color/switch_on_primary_color</item>
         <item name="colorOutline">@color/switch_on_primary_color</item>
     </style>
@@ -115,8 +115,8 @@
     </style>
 
     <style name="ThemeOverlay.App.Switch" parent="">
-        <item name="colorPrimary">@color/switch_primary_color</item>--> <!-- Switch On Color -->
-        <item name="colorSurfaceVariant">@color/switch_surface_variant_color</item><!-- Switch Off Color -->-->
+        <item name="colorPrimary">@color/switch_primary_color</item> <!-- Switch On Color -->
+        <item name="colorSurfaceVariant">@color/switch_surface_variant_color</item><!-- Switch Off Color -->
         <item name="colorOnPrimary">@color/switch_on_primary_color</item>
         <item name="colorOutline">@color/switch_on_primary_color</item>
     </style>
