@@ -99,7 +99,26 @@
             app:icon="@drawable/backspace"
             app:summary="@string/settings_general_backspace_desc"
             app:widgetLayout="@drawable/material_switch"/>
+  <Preference
+            app:key="as_calc_change_background"
+            app:title="Change Background"
+            app:summary="Choose a photo from your gallery"
+            app:selectable="true"
+            app:enabled="true" />
 
+        <Preference
+            app:key="as_calc_background_opacity"
+            app:title="Background Opacity"
+            app:summary="Adjust your background photo transparency"
+            app:selectable="true"
+            app:enabled="true" />
+
+        <Preference
+            app:key="as_calc_reset_background"
+            app:title="Reset Background"
+            app:summary="Restore the default background"
+            app:selectable="true"
+            app:enabled="true" />
 
         <!-- <ListPreference
             app:key="reply"
