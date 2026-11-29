@@ -143,12 +143,12 @@
     </style>
 
     <!-- used in landscape layouts in place of CalculatorButton -->
-    <style name="CalculatorButton.Small">
+    <style name="CalculatorButton.Small" parent="CalculatorButton">
         <item name="android:textSize">@dimen/calculator_button_text_size</item>
         <item name="android:fontFamily">sans-serif-condensed</item>
     </style>
 
-    <style name="CalculatorButton.Function">
+    <style name="CalculatorButton.Function" parent="CalculatorButton">
         <item name="android:textSize">@dimen/calculator_button_function_text_size</item>
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:background">@drawable/circle_ripple_only</item>
