@@ -1,5 +1,7 @@
 package com.darkempire78.opencalculator.activities
 import android.widget.ImageView
+import eightbitlab.com.blurview.BlurView
+import eightbitlab.com.blurview.BlurTarget
 import androidx.preference.PreferenceManager
 import android.animation.LayoutTransition
 import android.annotation.SuppressLint
@@ -121,7 +123,12 @@ class MainActivity : AppCompatActivity() {
         fixView()
 
         setContentView(view)
+        // Initialize Calculator Display Blur
+        val inputBlurView = findViewById<BlurView>(R.id.inputBlurView)
+        val blurTarget = findViewById<BlurTarget>(R.id.as_calc_blur_target)
 
+        inputBlurView.setupWith(blurTarget)
+     .setBlurRadius(12f)
         // Disable the keyboard on display EditText
         binding.input.showSoftInputOnFocus = false
 
