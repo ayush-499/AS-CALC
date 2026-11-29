@@ -23,8 +23,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
     
-    android:animateLayoutChanges="true">
-
     <com.sothree.slidinguppanel.SlidingUpPanelLayout
         android:id="@+id/sliding_layout"
         android:layout_width="match_parent"
@@ -495,7 +493,7 @@
         android:id="@+id/top_background"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="?attr/foreground_color"
+        android:background="@android:color/transparent"
         app:layout_constraintBottom_toTopOf="@+id/inputHorizontalScrollView"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -505,7 +503,7 @@
         android:id="@+id/inputHorizontalScrollView"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="?attr/foreground_color"
+        android:background="@android:color/transparent"
         android:overScrollMode="never"
         android:scrollbars="none"
         app:layout_constraintBottom_toTopOf="@+id/guideline1"
@@ -520,7 +518,7 @@
             android:layout_height="match_parent"
             android:layout_gravity="right"
             android:autofillHints="false"
-            android:background="?attr/foreground_color"
+            android:background="@android:color/transparent"
             android:inputType="textNoSuggestions"
             android:paddingHorizontal="10dp"
             android:singleLine="true"
@@ -542,7 +540,7 @@
         android:cursorVisible="false"
         android:focusable="false"
         android:singleLine="true"
-        android:background="?attr/foreground_color"
+        android:background="@android:color/transparent"
         android:inputType="textNoSuggestions"
         android:text=""
         android:textColor="?attr/text_second_color"
@@ -558,7 +556,7 @@
         android:id="@+id/resultDisplayHorizontalScrollView"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="?attr/foreground_color"
+        android:background="@android:color/transparent"
         android:fillViewport="true"
         android:overScrollMode="never"
         android:scrollbars="none"
@@ -578,7 +576,7 @@
                 style="@style/RobotoFontCondensedMedium"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:background="?attr/foreground_color"
+                android:background="@android:color/transparent"
                 android:paddingHorizontal="10dp"
                 android:scrollHorizontally="true"
                 android:singleLine="true"
