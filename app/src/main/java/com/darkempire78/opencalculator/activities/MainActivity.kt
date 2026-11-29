@@ -1,5 +1,6 @@
 package com.darkempire78.opencalculator.activities
-
+import android.widget.ImageView
+import androidx.preference.PreferenceManager
 import android.animation.LayoutTransition
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -1298,7 +1299,8 @@ class MainActivity : AppCompatActivity() {
     // Update settings
     override fun onResume() {
         super.onResume()
-
+        
+        applyCustomBackground()
         if (resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE) {
             // scientific mode enabled by default in portrait mode (if option enabled)
             val storedType = MyPreferences(this).scientificMode
@@ -1430,7 +1432,41 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Method to add padding to app window to accommodate system bars
-    fun fixView() {
+    fun fixView()    // Load Custom Background
+    private fun applyCustomBackground() {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
+
+        val backgroundUri = prefs.getString(
+            "as_calc_background_uri",
+            null
+        )
+
+        val opacity = prefs.getInt(
+            "as_calc_background_opacity",
+            100
+        )
+
+        val backgroundImage = findViewById<ImageView>(
+            R.id.as_calc_background_image
+        )
+
+        if (backgroundUri != null) {
+            try {
+                backgroundImage.setImageURI(
+                    android.net.Uri.parse(backgroundUri)
+                )
+
+                backgroundImage.alpha = opacity / 100f
+                backgroundImage.visibility = View.VISIBLE
+
+            } catch (e: Exception) {
+                backgroundImage.visibility = View.GONE
+            }
+        } else {
+            backgroundImage.setImageDrawable(null)
+            backgroundImage.visibility = View.GONE
+        }
+    } {
         ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
 
